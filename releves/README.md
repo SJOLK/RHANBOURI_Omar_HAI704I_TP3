@@ -60,6 +60,29 @@ Les trois captures montrent la méthode, l'URL, le statut et le corps de répons
 
 Les extensions doubles ci-dessus correspondent aux noms effectivement enregistrés. Les paramètres se consultent dans Params ; les en-têtes de requête dans Headers en haut ; les en-têtes de réponse dans la vue Headers de la réponse. Les captures listées ne remplacent pas une démonstration de ces vues.
 
+## A2 - Photo de la chambre
+
+| Fichier | Résultat observé |
+|---|---|
+| [En-têtes photo](A2/01-photo-200.headers) | 200, Content-Type: image/jpeg, ETag et Content-Length: 51475 |
+| [Photo reçue](A2/01-photo.jpg) | Fichier de 51475 octets, conforme au Content-Length |
+| [Format refusé](A2/02-photo-format-refuse-406.txt) | Accept: application/json entraîne 406, avec Accept: image/jpeg et un corps application/problem+json |
+
+## Tests métier sans réseau ni base
+
+[Journal d’exécution](tests/reservation-metier.txt)
+
+ReservationMetierTests construit directement le service avec les dépôts
+en mémoire, sans démarrer Spring ni utiliser de réseau ou de base.
+
+Les quatre tests vérifient :
+- le rejeu et les conflits de réservation ;
+- le refus d’authentification sans occupation de l’offre ;
+- les droits d’accès et la modification sous condition de version ;
+- l’annulation répétée et la libération de l’offre.
+
+Résultat : 4 tests, 0 échec, 0 erreur.
+
 ## A3 - Erreurs de l'API hôtel
 
 Base : `http://localhost:8081`. Les réponses relevées utilisent `application/problem+json`. Le corps contient `type`, `title`, `status`, `detail`, et l'URI concernée dans `instance`.
