@@ -1,0 +1,6 @@
+HTTP/1.1 409 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sat, 12 Dec 2026 19:16:46 GMT
+
+{"detail":"L'offre O3 n'est plus disponible pour ce séjour.","instance":"/api/v1/reservations","status":409,"title":"Conflict","type":"urn:probleme:offre-indisponible"}

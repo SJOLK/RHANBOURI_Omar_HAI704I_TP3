@@ -1,0 +1,6 @@
+HTTP/1.1 409 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sat, 12 Dec 2026 19:16:40 GMT
+
+{"detail":"Cette clé d'idempotence a déjà été utilisée pour une demande différente.","instance":"/api/v1/reservations","status":409,"title":"Conflict","type":"urn:probleme:conflit-idempotence"}

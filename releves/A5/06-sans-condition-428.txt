@@ -1,0 +1,6 @@
+HTTP/1.1 428 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sat, 12 Dec 2026 19:17:52 GMT
+
+{"detail":"L'en-tête If-Match est obligatoire pour modifier une réservation.","instance":"/api/v1/reservations/92cb2192-0422-4fdf-80fd-a1d8e88d38ca","status":428,"title":"Precondition Required","type":"urn:probleme:precondition-requise"}

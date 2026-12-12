@@ -1,0 +1,4 @@
+Content-Type: application/json
+X-Agency-Id: AGENCE2
+X-Agency-Secret: demo-agence2
+Idempotency-Key: f6e007c3-35f0-4933-9ee8-810c5a56c1e0

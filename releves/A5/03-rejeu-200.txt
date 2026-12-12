@@ -1,0 +1,8 @@
+HTTP/1.1 200 
+Location: /api/v1/reservations/92cb2192-0422-4fdf-80fd-a1d8e88d38ca
+ETag: "1"
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Sat, 12 Dec 2026 19:16:00 GMT
+
+{"id":"92cb2192-0422-4fdf-80fd-a1d8e88d38ca","offreId":"O3","nomClient":"RHANBOURI","prenomClient":"Omar","prixTotal":220.00,"devise":"EUR","statut":"CONFIRMEE"}

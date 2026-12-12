@@ -1,0 +1,57 @@
+HTTP/1.1 200 OK
+access-control-allow-credentials: true
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+date: Sat, 12 Dec 2026 18:59:13 GMT
+content-length: 847
+server: Fly/713e6159e (2026-12-10)
+via: 1.1 fly.io, 1.1 fly.io
+fly-request-id: 01M9NSZ8KH0NTBYKVJP423ZTJF-cdg
+
+{
+  "args": {},
+  "headers": {
+    "Accept": [
+      "*/*"
+    ],
+    "Content-Length": [
+      "25"
+    ],
+    "Content-Type": [
+      "application/json"
+    ],
+    "Host": [
+      "httpbingo.org"
+    ],
+    "User-Agent": [
+      "curl/8.23.0"
+    ],
+    "Via": [
+      "1.1 fly.io, 1.1 fly.io"
+    ],
+    "X-Forwarded-For": [
+      "2a01:e0a:beb:c660:d8a5:e0b4:f2f:3724, 2a09:8280:1:7fcb:9efa:a365:aa2a:d036"
+    ],
+    "X-Forwarded-Port": [
+      "443"
+    ],
+    "X-Forwarded-Proto": [
+      "https"
+    ],
+    "X-Forwarded-Ssl": [
+      "on"
+    ],
+    "X-Request-Start": [
+      "t=1797101953649438"
+    ]
+  },
+  "method": "POST",
+  "origin": "2a01:e0a:beb:c660:d8a5:e0b4:f2f:3724",
+  "url": "https://httpbingo.org/post",
+  "data": "{\"ville\":\"Montpellier\"}\r\n",
+  "files": {},
+  "form": {},
+  "json": {
+    "ville": "Montpellier"
+  }
+}

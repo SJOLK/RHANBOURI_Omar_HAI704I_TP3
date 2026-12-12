@@ -1,0 +1,6 @@
+HTTP/1.1 404 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sat, 12 Dec 2026 19:11:41 GMT
+
+{"detail":"L'offre OFFRE_INEXISTANTE n'existe pas.","instance":"/api/v1/offres/OFFRE_INEXISTANTE","status":404,"title":"Not Found","type":"urn:probleme:offre-introuvable"}

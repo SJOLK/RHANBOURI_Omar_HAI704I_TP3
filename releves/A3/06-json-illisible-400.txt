@@ -1,0 +1,7 @@
+HTTP/1.1 400 
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sat, 12 Dec 2026 19:13:46 GMT
+Connection: close
+
+{"detail":"Le corps de la requête est absent ou ne correspond pas au JSON attendu.","instance":"/api/v1/reservations","status":400,"title":"Bad Request","type":"urn:probleme:corps-illisible"}

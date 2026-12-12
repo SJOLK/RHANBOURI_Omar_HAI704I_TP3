@@ -1,0 +1,7 @@
+HTTP/1.1 405 
+Allow: GET
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sat, 12 Dec 2026 19:11:59 GMT
+
+{"detail":"La méthode DELETE n'est pas autorisée sur cette ressource.","instance":"/api/v1/offres/O1","status":405,"title":"Method Not Allowed","type":"urn:probleme:methode-interdite"}

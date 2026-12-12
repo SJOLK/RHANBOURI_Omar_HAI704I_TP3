@@ -1,0 +1,7 @@
+HTTP/1.1 415 
+Accept: application/json
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sat, 12 Dec 2026 19:13:38 GMT
+
+{"detail":"Le type de contenu envoyé n'est pas accepté. Utilisez application/json.","instance":"/api/v1/reservations","status":415,"title":"Unsupported Media Type","type":"urn:probleme:type-contenu-non-supporte"}
