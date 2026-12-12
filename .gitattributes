@@ -1,1 +1,2 @@
 releves/**/*.txt -text -whitespace
+releves/**/*.headers -text -whitespace

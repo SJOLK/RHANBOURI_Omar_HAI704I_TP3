@@ -1,0 +1,7 @@
+HTTP/1.1 406 
+Accept: image/jpeg
+Content-Type: application/problem+json
+Transfer-Encoding: chunked
+Date: Sat, 12 Dec 2026 20:18:25 GMT
+
+{"detail":"Le format demandé dans Accept n'est pas disponible pour cette ressource.","instance":"/api/v1/offres/O1/photo","status":406,"title":"Not Acceptable","type":"urn:probleme:format-non-accepte"}
