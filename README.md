@@ -26,7 +26,7 @@ source/comparateur/     Projet Maven comparateur
 
 Chaque projet possède son pom.xml, son Maven Wrapper, src/main/java, src/main/resources et src/test/java. L'hôtel possède aussi src/test/resources pour isoler les bases de test.
 
-Organisation Java : api et api/vue pour les contrôleurs et représentations ; domaine pour les types et exceptions métier ; service pour les opérations métier ; client et client/dto pour les appels HTTP et leurs résultats ; configuration pour les fournisseurs ; depot/memoire et depot/jpa pour les implémentations de stockage de l'hôtel ; console pour la CLI du comparateur ; verification pour les scénarios exécutables de vérification.
+Organisation Java : api et api/vue pour les contrôleurs et représentations ; domaine pour les types et exceptions métier ; service pour les opérations métier ; client et client/dto pour les appels HTTP et leurs résultats ; configuration pour les fournisseurs ; depot/memoire et depot/jpa pour les implémentations de stockage de l'hôtel ; console pour la CLI et gui pour la fenêtre Swing du comparateur ; verification pour les scénarios exécutables de vérification.
 
 Les DTO HTTP, les records métier et les entités JPA sont séparés. Les services et le domaine n'importent pas Spring HTTP/Web. Les clients interprètent les statuts et en-têtes puis rendent des résultats Java. La console appelle les services sans construire d'URL ni interpréter de code HTTP.
 
@@ -152,7 +152,33 @@ Parcours de démonstration sur une base neuve :
 
 Le rejeu de l'option 2 conserve la même clé pendant la session CLI. Après fermeture de la CLI, la demande n'est plus conservée en mémoire côté console ; la réservation et la clé restent enregistrées côté hôtel. Pour retrouver une réservation après un nouveau lancement, utiliser l'option 3 avec l'agence et la référence notées.
 
-## 7. Jeu de données fictif
+## 7. Interface graphique - bonus F
+
+Le seul bonus réalisé est F : une interface Swing incluse dans Java 21, sans dépendance graphique supplémentaire. Une session de bureau est nécessaire. Démarrer les mêmes hôtels et agences que pour la CLI, puis, dans un nouveau terminal depuis la racine :
+
+```powershell
+cd .\source\comparateur
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=gui"
+```
+
+Utiliser soit gui soit cli pour un lancement, sans combiner les deux profils.
+
+1. Saisir la ville, les dates AAAA-MM-JJ et le nombre de personnes ; cliquer sur Rechercher.
+2. Le tableau présente les offres triées par prix ; la zone inférieure affiche les incidents des fournisseurs. Avec H3 arrêté, les résultats H1/H2 restent accessibles.
+3. Sélectionner une ligne et cliquer sur Réserver l'offre sélectionnée. Saisir nom et prénom puis confirmer le prix. Noter l'agence et copier la référence affichée.
+4. Rejouer la dernière demande conserve la même clé et retrouve la même réservation. La demande de rejeu reste disponible pendant la session graphique.
+5. Consulter demande l'identifiant d'agence du comparateur (A1 ou A2) et la référence composite H1:<UUID> ou H2:<UUID>. Après un nouveau lancement, saisir la référence conservée précédemment.
+6. Modifier agit sur la réservation consultée et transmet son ETag sans le demander à l'utilisateur. En cas d'échec, consulter de nouveau pour obtenir l'état courant.
+7. Annuler demande confirmation, puis consulte l'état obtenu : ANNULEE. Une recherche peut ensuite retrouver l'offre libérée.
+8. Quitter ou fermer la fenêtre termine le lanceur graphique et ferme le contexte Spring. Attendre la fin d'une opération avant de fermer la fenêtre ; si une réponse est perdue, consulter la référence connue pour vérifier l'état.
+
+Les deux interfaces injectent les mêmes ComparaisonService et ReservationComparateurService et réutilisent les mêmes clients HTTP. Les gestionnaires Swing ne construisent aucune requête HTTP ; les opérations réseau sont exécutées en arrière-plan avec SwingWorker. Le thread graphique sert à la saisie et à l'affichage.
+
+Validation manuelle réalisée : recherche sur deux agences, création à 242 EUR via Horizon, rejeu avec la même référence, consultation, modification du prénom, annulation, puis consultation de cette même réservation depuis la CLI. Le test automatisé de chargement Spring du comparateur passe également ; il ne constitue pas un test automatisé des interactions graphiques.
+
+Le lancement gui et la réutilisation de la couche client doivent être décrits dans le compte-rendu et montrés dans la vidéo pour présenter le bonus F.
+
+## 8. Jeu de données fictif
 
 Chaque hôtel est initialisé avec les mêmes trois offres à Montpellier, Hotel Centre :
 
@@ -162,7 +188,7 @@ Chaque hôtel est initialisé avec les mêmes trois offres à Montpellier, Hotel
 
 Les prix sont des totaux de séjour, pas des tarifs par nuit. Chaque hôtel possède ses propres réservations. Les identifiants composites H1:O3 et H2:O3 désignent donc des offres distinctes. Les réservations confirmées rendent l'offre indisponible ; une annulation la libère. L'initialisation ajoute uniquement les offres absentes et n'efface pas les réservations existantes. Aucune donnée de paiement réelle n'est utilisée.
 
-## 8. Persistance H2 et remise à zéro
+## 9. Persistance H2 et remise à zéro
 
 Le profil jpa active les dépôts persistants. Sans ce profil, les dépôts métier en mémoire sont sélectionnés. Toujours utiliser jpa pour la démonstration finale de persistance.
 
@@ -178,7 +204,7 @@ Remove-Item -Recurse -Force .\source\hotel\donnees
 
 Ne l'exécuter que pour une remise à zéro volontaire. Au prochain démarrage jpa, les tables et les offres initiales seront recréées. Les tests utilisent des URL jdbc:h2:mem: distinctes et ne modifient pas les fichiers de démonstration.
 
-## 9. Pannes simulées et vérifications
+## 10. Pannes simulées et vérifications
 
 Pour simuler un hôtel lent, arrêter H2 puis le relancer depuis source/hotel avec les mêmes secrets :
 
@@ -207,7 +233,7 @@ Profils de vérification du comparateur, alternatifs au profil cli :
 
 Ces scénarios utilisent des critères prédéfinis et celui de réservation consomme une offre disponible. Pour l'utilisation normale, privilégier la CLI.
 
-## 10. Arrêt et dépannage
+## 11. Arrêt et dépannage
 
 Quitter la CLI avec 0. Arrêter ensuite les agences et les hôtels avec Ctrl+C dans leurs terminaux. Attendre la fin de chaque processus avant de déplacer le projet ou de supprimer une base.
 
@@ -218,9 +244,9 @@ Quitter la CLI avec 0. Arrêter ensuite les agences et les hôtels avec Ctrl+C d
 - Base verrouillée : ne pas lancer deux processus sur le même fichier H2 ; utiliser des identifiants distincts.
 - Après modification du code d'une agence déjà active : la redémarrer pour charger les changements.
 
-## 11. Périmètre et rendu
+## 12. Périmètre et rendu
 
-Aucun bonus n'est revendiqué à cette date : pas de base externe, d'OpenAPI, de bonus cache mesuré, d'hypermédia ni d'interface graphique. La persistance H2 et la CLI relèvent de la partie obligatoire.
+Seul le bonus F (interface graphique Swing) est réalisé. Les bonus B à E ne sont pas revendiqués : pas de base externe, d'OpenAPI, de bonus cache mesuré ni d'hypermédia. La persistance H2 et la CLI relèvent de la partie obligatoire.
 
 Le rendu doit également contenir le compte-rendu PDF, les relevés HTTP A0/A3/A5 et la vidéo (ou son lien accessible). Le compte-rendu comporte la déclaration d'usage des outils d'IA. Ces livrables sont distincts de ce guide. Avant remise, ajouter les liens effectifs du rapport et de la vidéo lorsqu'ils existent.
 

@@ -14,6 +14,7 @@ public class ComparateurApplication {
 		application.setWebApplicationType(
 				org.springframework.boot.WebApplicationType.NONE
 		);
+		application.setHeadless(false);
 
 		try (ConfigurableApplicationContext contexte = application.run(args)) {
 			// Les CommandLineRunner s'executent pendant application.run().
