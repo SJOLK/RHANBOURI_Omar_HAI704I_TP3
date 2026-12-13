@@ -53,7 +53,7 @@ java -version
 .\source\hotel\mvnw.cmd -f .\pom.xml package
 ```
 
-La construction globale doit terminer par BUILD SUCCESS pour les trois modules et le POM d'agrégation. Les quatre tests actuellement présents comprennent un chargement de contexte par module et un scénario métier JPA à l'hôtel. Ce dernier vérifie rejeu, conflit de clé, offre occupée, modification conditionnelle et annulation. Les tests n'exigent pas de services déjà démarrés.
+La construction globale doit terminer par BUILD SUCCESS pour les trois modules et le POM d'agrégation. La suite comprend 8 tests : 6 dans hotel, 1 dans agence et 1 dans comparateur. Elle comporte un test de chargement de contexte par module, un scénario métier JPA avec H2 en mémoire et quatre tests métier purs dans ReservationMetierTests. Ces quatre tests construisent les services et dépôts mémoire directement, sans Spring, réseau ni base ; ils vérifient le rejeu et les conflits, l'authentification, les droits et versions, puis l'annulation et la libération de l'offre. Le scénario JPA vérifie également l'enregistrement de ces opérations. Les tests n'exigent pas de services déjà démarrés. Le résultat attendu de la commande globale est 8 tests réussis au total, répartis entre les trois modules.
 
 ## 4. Configuration et ports
 
@@ -202,7 +202,7 @@ Pour repartir d'une base vide, arrêter d'abord tous les hôtels. Depuis la raci
 Remove-Item -Recurse -Force .\source\hotel\donnees
 ```
 
-Ne l'exécuter que pour une remise à zéro volontaire. Au prochain démarrage jpa, les tables et les offres initiales seront recréées. Les tests utilisent des URL jdbc:h2:mem: distinctes et ne modifient pas les fichiers de démonstration.
+Ne l'exécuter que pour une remise à zéro volontaire. Au prochain démarrage jpa, les tables et les offres initiales seront recréées. Les tests JPA utilisent des URL jdbc:h2:mem: distinctes ; les tests métier purs n'utilisent aucune base. Aucun test ne modifie les fichiers de démonstration.
 
 ## 10. Pannes simulées et vérifications
 
@@ -244,7 +244,13 @@ Quitter la CLI avec 0. Arrêter ensuite les agences et les hôtels avec Ctrl+C d
 - Base verrouillée : ne pas lancer deux processus sur le même fichier H2 ; utiliser des identifiants distincts.
 - Après modification du code d'une agence déjà active : la redémarrer pour charger les changements.
 
-## 12. Périmètre et rendu
+## 12. Vidéo de démonstration
+
+Lien de la vidéo : https://youtu.be/xO3Lncn_SnE
+
+La vidéo présente la démonstration de l’application. Le même lien doit figurer dans le compte-rendu.
+
+## 13. Périmètre et rendu
 
 Seul le bonus F (interface graphique Swing) est réalisé. Les bonus B à E ne sont pas revendiqués : pas de base externe, d'OpenAPI, de bonus cache mesuré ni d'hypermédia. La persistance H2 et la CLI relèvent de la partie obligatoire.
 
